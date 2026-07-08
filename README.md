@@ -36,8 +36,11 @@ The wrappers are installed as fish functions:
 
 - `codex`
 - `claude`
+- `fish_title`
 
 They call the real external commands with `command codex` and `command claude`, so existing aliases like `cc='claude'` continue to work.
+
+`fish_title` is included because fish refreshes the terminal title when the prompt returns. Without this integration, the completed `●` status can be overwritten immediately by fish's default title.
 
 ## Configuration
 
