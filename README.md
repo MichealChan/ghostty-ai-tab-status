@@ -22,6 +22,14 @@ fish install.fish
 
 Open a new Ghostty tab after installing.
 
+Ghostty's built-in shell integration can also manage the terminal title. Disable only that title feature so the fish status title can stay visible:
+
+```text
+shell-integration-features = no-title
+```
+
+Add that line to `~/.config/ghostty/config`, then restart Ghostty.
+
 ## Uninstall
 
 ```fish
