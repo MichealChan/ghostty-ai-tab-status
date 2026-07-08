@@ -24,6 +24,14 @@ fish install.fish
 
 Open a new Ghostty tab after installing.
 
+Keep Ghostty shell integration enabled, but disable only Ghostty's title ownership so the red/green AI status title can be seen:
+
+```text
+shell-integration-features = no-title
+```
+
+Add that line to `~/.config/ghostty/config`, then restart Ghostty.
+
 ## Uninstall
 
 ```fish
