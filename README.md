@@ -1,0 +1,64 @@
+# Ghostty AI Tab Status
+
+Show Codex and Claude Code process status in Ghostty tab titles.
+
+Ghostty does not currently expose a standard plugin marketplace or tab-color plugin API. This project uses the portable terminal title mechanism instead, so it works as a fish shell integration rather than a Ghostty plugin.
+
+## What It Shows
+
+```text
+some-better    ordinary shell tab
+◌ some-better  codex or claude is running
+● some-better  codex or claude exited and the tab is waiting
+```
+
+This first version tracks the wrapped process. It can tell when `codex` or `claude` starts and exits. It does not inspect the internal interactive state of those tools while they remain open.
+
+## Install
+
+```fish
+fish install.fish
+```
+
+Open a new Ghostty tab after installing.
+
+## Uninstall
+
+```fish
+fish uninstall.fish
+```
+
+## Supported Shell
+
+- fish
+
+The wrappers are installed as fish functions:
+
+- `codex`
+- `claude`
+
+They call the real external commands with `command codex` and `command claude`, so existing aliases like `cc='claude'` continue to work.
+
+## Configuration
+
+Disable status titles:
+
+```fish
+set -Ux AI_TAB_STATUS_DISABLE 1
+```
+
+Override the displayed project name:
+
+```fish
+set -Ux AI_TAB_STATUS_PROJECT my-project
+```
+
+## Test
+
+```fish
+fish tests/run.fish
+```
+
+## Publishing
+
+This is best published as a normal GitHub repository or fish plugin, not as a Ghostty marketplace extension. A future release can add Fisher support and zsh/bash wrappers.

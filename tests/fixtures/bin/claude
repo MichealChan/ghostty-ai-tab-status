@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "fake claude $*"
+exit 9
