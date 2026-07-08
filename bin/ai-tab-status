@@ -98,6 +98,7 @@ def proxy(command: list[str], project: str, force: bool) -> int:
     saw_working = False
     last_working = 0.0
     running_title = False
+    recent_output = ""
     set_command_state("done", force)
 
     try:
@@ -119,8 +120,9 @@ def proxy(command: list[str], project: str, force: bool) -> int:
 
                 os.write(stdout_fd, data)
                 text = data.decode(errors="ignore")
+                recent_output = (recent_output + text)[-2000:]
 
-                if WORKING_RE.search(text):
+                if WORKING_RE.search(recent_output):
                     saw_working = True
                     last_working = time.monotonic()
                     if not running_title:

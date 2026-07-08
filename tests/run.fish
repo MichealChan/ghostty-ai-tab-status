@@ -68,4 +68,11 @@ assert_contains "$wrapper_working_output" "]133;C"
 assert_contains "$wrapper_working_output" "🔴 test-project"
 assert_contains "$wrapper_working_output" "🟢 test-project"
 
+set -l split_output (python3 "$root/bin/ai-tab-status" --project test-project --force -- "$root/tests/fixtures/bin/codex" working-split 2>&1)
+set -l split_status $status
+test $split_status -eq 0
+or fail "expected split working status 0, got $split_status"
+assert_contains "$split_output" "🔴 test-project"
+assert_contains "$split_output" "🟢 test-project"
+
 echo "PASS"

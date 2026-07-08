@@ -9,5 +9,13 @@ if [ "$1" = "working" ]; then
   printf 'answer complete\n'
   exit 0
 fi
+if [ "$1" = "working-split" ]; then
+  printf 'Wor'
+  sleep 0.1
+  printf 'king (1s • esc to interrupt)\n'
+  sleep 0.2
+  printf 'answer complete\n'
+  exit 0
+fi
 echo "fake codex $*"
 exit 7
