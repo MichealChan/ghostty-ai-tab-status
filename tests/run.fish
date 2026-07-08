@@ -55,8 +55,8 @@ or fail "expected proxy codex status 0, got $proxy_status"
 assert_contains "$proxy_output" "Working (1s"
 assert_contains "$proxy_output" "]133;D;0"
 assert_contains "$proxy_output" "]133;C"
-assert_contains "$proxy_output" "◌ test-project"
-assert_contains "$proxy_output" "● test-project"
+assert_contains "$proxy_output" "🔴 test-project"
+assert_contains "$proxy_output" "🟢 test-project"
 
 set -l wrapper_working_output (codex working 2>&1)
 set -l wrapper_working_status $status
@@ -65,7 +65,7 @@ or fail "expected wrapper working status 0, got $wrapper_working_status"
 assert_contains "$wrapper_working_output" "Working (1s"
 assert_contains "$wrapper_working_output" "]133;D;0"
 assert_contains "$wrapper_working_output" "]133;C"
-assert_contains "$wrapper_working_output" "◌ test-project"
-assert_contains "$wrapper_working_output" "● test-project"
+assert_contains "$wrapper_working_output" "🔴 test-project"
+assert_contains "$wrapper_working_output" "🟢 test-project"
 
 echo "PASS"

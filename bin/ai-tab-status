@@ -40,6 +40,14 @@ def set_title(marker: str, project: str, force: bool) -> None:
         os.write(sys.stdout.fileno(), f"\033]0;{marker} {project}\007".encode())
 
 
+def running_marker() -> str:
+    return os.environ.get("AI_TAB_STATUS_RUNNING_MARKER", "🔴")
+
+
+def done_marker() -> str:
+    return os.environ.get("AI_TAB_STATUS_DONE_MARKER", "🟢")
+
+
 def set_command_state(state: str, force: bool) -> None:
     if not enabled(force):
         return
@@ -117,11 +125,11 @@ def proxy(command: list[str], project: str, force: bool) -> int:
                     last_working = time.monotonic()
                     if not running_title:
                         set_command_state("running", force)
-                        set_title("◌", project, force)
+                        set_title(running_marker(), project, force)
                         running_title = True
                 elif saw_working and running_title and time.monotonic() - last_working > 1.0:
                     set_command_state("done", force)
-                    set_title("●", project, force)
+                    set_title(done_marker(), project, force)
                     running_title = False
 
             if stdin_is_tty and stdin_fd in readable:
@@ -132,7 +140,7 @@ def proxy(command: list[str], project: str, force: bool) -> int:
         _, status = os.waitpid(pid, 0)
         if saw_working or running_title:
             set_command_state("done", force)
-            set_title("●", project, force)
+            set_title(done_marker(), project, force)
         if os.WIFEXITED(status):
             return os.WEXITSTATUS(status)
         if os.WIFSIGNALED(status):

@@ -8,8 +8,8 @@ Ghostty does not currently expose a standard plugin marketplace or tab-color plu
 
 ```text
 some-better    ordinary shell tab
-◌ some-better  codex or claude is running
-● some-better  codex or claude exited and the tab is waiting
+🔴 some-better  codex or claude is working
+🟢 some-better  codex or claude finished and the tab is waiting
 ```
 
 This version runs Codex and Claude through a small PTY proxy. The proxy keeps the tools interactive, scans their terminal output, and marks the tab as running when it sees text like `Working (... esc to interrupt)`.
@@ -56,6 +56,13 @@ Override the displayed project name:
 
 ```fish
 set -Ux AI_TAB_STATUS_PROJECT my-project
+```
+
+Override status markers:
+
+```fish
+set -Ux AI_TAB_STATUS_RUNNING_MARKER "🔴"
+set -Ux AI_TAB_STATUS_DONE_MARKER "🟢"
 ```
 
 ## Test

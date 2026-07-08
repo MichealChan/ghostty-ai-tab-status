@@ -39,6 +39,22 @@ function __ai_tab_status_title
     echo "$marker $project"
 end
 
+function __ai_tab_status_running_marker
+    if test -n "$AI_TAB_STATUS_RUNNING_MARKER"
+        echo "$AI_TAB_STATUS_RUNNING_MARKER"
+    else
+        echo "🔴"
+    end
+end
+
+function __ai_tab_status_done_marker
+    if test -n "$AI_TAB_STATUS_DONE_MARKER"
+        echo "$AI_TAB_STATUS_DONE_MARKER"
+    else
+        echo "🟢"
+    end
+end
+
 function __ai_tab_status_set_title
     set -l marker $argv[1]
 
@@ -78,22 +94,23 @@ end
 
 function __ai_tab_status_running
     set -g __ai_tab_status_state running
-    __ai_tab_status_set_title "◌"
-    __ai_tab_status_start_heartbeat "◌"
+    set -l marker (__ai_tab_status_running_marker)
+    __ai_tab_status_set_title "$marker"
+    __ai_tab_status_start_heartbeat "$marker"
 end
 
 function __ai_tab_status_done
     __ai_tab_status_stop_heartbeat
     set -g __ai_tab_status_state done
-    __ai_tab_status_set_title "●"
+    __ai_tab_status_set_title (__ai_tab_status_done_marker)
 end
 
 function __ai_tab_status_fish_title
     switch "$__ai_tab_status_state"
         case running
-            __ai_tab_status_title "◌"
+            __ai_tab_status_title (__ai_tab_status_running_marker)
         case done
-            __ai_tab_status_title "●"
+            __ai_tab_status_title (__ai_tab_status_done_marker)
         case '*'
             return 1
     end
