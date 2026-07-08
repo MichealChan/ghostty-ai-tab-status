@@ -14,6 +14,8 @@ some-better    ordinary shell tab
 
 This first version tracks the wrapped process. It can tell when `codex` or `claude` starts and exits. It does not inspect the internal interactive state of those tools while they remain open.
 
+While the wrapped command is running, the integration refreshes the running title periodically. This keeps the `◌` marker visible even if the wrapped tool updates the terminal title after startup.
+
 ## Install
 
 ```fish

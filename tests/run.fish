@@ -57,4 +57,13 @@ assert_contains "$autoload_output" "fake codex autoload"
 assert_contains "$autoload_output" "● test-project"
 assert_contains "$autoload_output" "status=7"
 
+set -l reset_output (codex title-reset 2>&1)
+set -l reset_status $status
+test $reset_status -eq 7
+or fail "expected title-reset codex status 7, got $reset_status"
+assert_contains "$reset_output" "codex-own-title"
+set -l running_count (string match -ar "◌ test-project" -- $reset_output | count)
+test $running_count -ge 2
+or fail "expected heartbeat to repeat running title, saw $running_count running title update(s)"
+
 echo "PASS"
