@@ -3,5 +3,11 @@ if [ "$1" = "title-reset" ]; then
   printf '\033]0;codex-own-title\007'
   sleep 1.2
 fi
+if [ "$1" = "working" ]; then
+  printf 'Working (1s • esc to interrupt)\n'
+  sleep 0.2
+  printf 'answer complete\n'
+  exit 0
+fi
 echo "fake codex $*"
 exit 7

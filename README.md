@@ -12,9 +12,7 @@ some-better    ordinary shell tab
 ● some-better  codex or claude exited and the tab is waiting
 ```
 
-This first version tracks the wrapped process. It can tell when `codex` or `claude` starts and exits. It does not inspect the internal interactive state of those tools while they remain open.
-
-While the wrapped command is running, the integration refreshes the running title periodically. This keeps the `◌` marker visible even if the wrapped tool updates the terminal title after startup.
+This version runs Codex and Claude through a small PTY proxy. The proxy keeps the tools interactive, scans their terminal output, and marks the tab as running when it sees text like `Working (... esc to interrupt)`.
 
 ## Install
 
@@ -24,10 +22,10 @@ fish install.fish
 
 Open a new Ghostty tab after installing.
 
-Ghostty's built-in shell integration can also manage the terminal title. Disable only that title feature so the fish status title can stay visible:
+Ghostty's built-in shell integration can override terminal titles with its own path and spinner state. Disable Ghostty shell integration if you want this tool to own the tab title:
 
 ```text
-shell-integration-features = no-title
+shell-integration = none
 ```
 
 Add that line to `~/.config/ghostty/config`, then restart Ghostty.

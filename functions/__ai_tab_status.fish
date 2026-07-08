@@ -23,6 +23,15 @@ function __ai_tab_status_project
     basename "$PWD"
 end
 
+function __ai_tab_status_proxy
+    if test -n "$AI_TAB_STATUS_PROXY"
+        echo "$AI_TAB_STATUS_PROXY"
+        return 0
+    end
+
+    echo "$HOME/.local/bin/ai-tab-status"
+end
+
 function __ai_tab_status_title
     set -l marker $argv[1]
     set -l project (__ai_tab_status_project)

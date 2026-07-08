@@ -4,6 +4,7 @@ set -l root (dirname (dirname (status filename)))
 set -gx PATH "$root/tests/fixtures/bin" $PATH
 set -gx AI_TAB_STATUS_FORCE 1
 set -gx AI_TAB_STATUS_PROJECT test-project
+set -gx AI_TAB_STATUS_PROXY "$root/bin/ai-tab-status"
 
 source "$root/functions/__ai_tab_status.fish"
 source "$root/functions/codex.fish"
@@ -27,21 +28,13 @@ set -l codex_output (codex hello 2>&1)
 set -l codex_status $status
 test $codex_status -eq 7
 or fail "expected codex status 7, got $codex_status"
-assert_contains "$codex_output" "◌ test-project"
 assert_contains "$codex_output" "fake codex hello"
-assert_contains "$codex_output" "● test-project"
 
 set -l claude_output (claude --version 2>&1)
 set -l claude_status $status
 test $claude_status -eq 9
 or fail "expected claude status 9, got $claude_status"
-assert_contains "$claude_output" "◌ test-project"
 assert_contains "$claude_output" "fake claude --version"
-assert_contains "$claude_output" "● test-project"
-
-set -l done_title (fish_title)
-test "$done_title" = "● test-project"
-or fail "expected fish_title to persist done status, got '$done_title'"
 
 set -l temp_config "$root/tests/tmp/config"
 rm -rf "$root/tests/tmp"
@@ -52,18 +45,23 @@ set -l autoload_output (env XDG_CONFIG_HOME="$temp_config" PATH="$root/tests/fix
 set -l autoload_status $status
 test $autoload_status -eq 0
 or fail "expected autoload shell status 0, got $autoload_status"
-assert_contains "$autoload_output" "◌ test-project"
 assert_contains "$autoload_output" "fake codex autoload"
-assert_contains "$autoload_output" "● test-project"
 assert_contains "$autoload_output" "status=7"
 
-set -l reset_output (codex title-reset 2>&1)
-set -l reset_status $status
-test $reset_status -eq 7
-or fail "expected title-reset codex status 7, got $reset_status"
-assert_contains "$reset_output" "codex-own-title"
-set -l running_count (string match -ar "◌ test-project" -- $reset_output | count)
-test $running_count -ge 2
-or fail "expected heartbeat to repeat running title, saw $running_count running title update(s)"
+set -l proxy_output (python3 "$root/bin/ai-tab-status" --project test-project --force -- "$root/tests/fixtures/bin/codex" working 2>&1)
+set -l proxy_status $status
+test $proxy_status -eq 0
+or fail "expected proxy codex status 0, got $proxy_status"
+assert_contains "$proxy_output" "Working (1s"
+assert_contains "$proxy_output" "◌ test-project"
+assert_contains "$proxy_output" "● test-project"
+
+set -l wrapper_working_output (codex working 2>&1)
+set -l wrapper_working_status $status
+test $wrapper_working_status -eq 0
+or fail "expected wrapper working status 0, got $wrapper_working_status"
+assert_contains "$wrapper_working_output" "Working (1s"
+assert_contains "$wrapper_working_output" "◌ test-project"
+assert_contains "$wrapper_working_output" "● test-project"
 
 echo "PASS"
