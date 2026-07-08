@@ -14,6 +14,8 @@ some-better    ordinary shell tab
 
 This version runs Codex and Claude through a small PTY proxy. The proxy keeps the tools interactive, scans their terminal output, and marks the tab as running when it sees text like `Working (... esc to interrupt)`.
 
+Ordinary tabs keep Ghostty's native shell integration behavior. The proxy only emits Ghostty shell-integration command-state signals while an AI command is running, so non-AI tabs continue to use Ghostty's default path/title/spinner handling.
+
 ## Install
 
 ```fish
@@ -21,14 +23,6 @@ fish install.fish
 ```
 
 Open a new Ghostty tab after installing.
-
-Ghostty's built-in shell integration can override terminal titles with its own path and spinner state. Disable Ghostty shell integration if you want this tool to own the tab title:
-
-```text
-shell-integration = none
-```
-
-Add that line to `~/.config/ghostty/config`, then restart Ghostty.
 
 ## Uninstall
 

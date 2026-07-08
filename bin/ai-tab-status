@@ -40,6 +40,16 @@ def set_title(marker: str, project: str, force: bool) -> None:
         os.write(sys.stdout.fileno(), f"\033]0;{marker} {project}\007".encode())
 
 
+def set_command_state(state: str, force: bool) -> None:
+    if not enabled(force):
+        return
+
+    if state == "running":
+        os.write(sys.stdout.fileno(), b"\033]133;C\007")
+    elif state == "done":
+        os.write(sys.stdout.fileno(), b"\033]133;D;0\007")
+
+
 def terminal_size() -> bytes:
     try:
         packed = fcntl.ioctl(sys.stdout.fileno(), termios.TIOCGWINSZ, b"\0" * 8)
@@ -80,6 +90,7 @@ def proxy(command: list[str], project: str, force: bool) -> int:
     saw_working = False
     last_working = 0.0
     running_title = False
+    set_command_state("done", force)
 
     try:
         while True:
@@ -105,9 +116,11 @@ def proxy(command: list[str], project: str, force: bool) -> int:
                     saw_working = True
                     last_working = time.monotonic()
                     if not running_title:
+                        set_command_state("running", force)
                         set_title("◌", project, force)
                         running_title = True
                 elif saw_working and running_title and time.monotonic() - last_working > 1.0:
+                    set_command_state("done", force)
                     set_title("●", project, force)
                     running_title = False
 
@@ -118,6 +131,7 @@ def proxy(command: list[str], project: str, force: bool) -> int:
 
         _, status = os.waitpid(pid, 0)
         if saw_working or running_title:
+            set_command_state("done", force)
             set_title("●", project, force)
         if os.WIFEXITED(status):
             return os.WEXITSTATUS(status)
